@@ -13,6 +13,12 @@ export interface PrometheusOptions {
    * @default false
    */
   verbose?: boolean
+  
+  /**
+   * 是否监控 HTTP 请求
+   * @default true
+   */
+  httpMetrics?: boolean
 }
 
 export default defineNuxtModule<PrometheusOptions>({
@@ -26,10 +32,16 @@ export default defineNuxtModule<PrometheusOptions>({
   },
   defaults: {
     prometheusPath: '/metrics',
-    verbose: false
+    verbose: false,
+    httpMetrics: true
   },
   async setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)
+    
+    // 将选项添加到运行时配置
+    nuxt.options.runtimeConfig.prometheus = {
+      httpMetrics: options.httpMetrics
+    }
     
     // 注册服务端插件 (初始化 Prometheus)
     addServerPlugin(resolve('../../server/plugins/prometheus'))
@@ -41,9 +53,12 @@ export default defineNuxtModule<PrometheusOptions>({
       handler: resolve('../../server/handlers/metrics')
     })
     
+    // HTTP 中间件通过文件系统自动注册 (server/middleware/http-metrics.ts)
+    
     if (options.verbose) {
       console.log(`✅ Prometheus module loaded`)
       console.log(`📊 Metrics endpoint: ${options.prometheusPath}`)
+      console.log(`🔍 HTTP metrics: ${options.httpMetrics ? 'enabled' : 'disabled'}`)
     }
   }
 })
