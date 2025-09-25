@@ -17,8 +17,8 @@
     <div class="bg-green-50 p-4 rounded">
       <h2 class="font-semibold mb-2">View Metrics:</h2>
       <p>Access the metrics endpoint: 
-        <a href="/api/metrics" target="_blank" class="text-blue-500 hover:underline">
-          /api/metrics
+        <a href="/metrics" target="_blank" class="text-blue-500 hover:underline">
+          /metrics
         </a>
       </p>
     </div>
