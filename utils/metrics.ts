@@ -18,6 +18,9 @@ export function initPrometheus() {
   // 创建 SSR 页面渲染监控指标
   createSsrMetrics()
   
+  // 创建客户端路由监控指标
+  createClientRouterMetrics()
+  
   isInitialized = true
 }
 
@@ -28,6 +31,10 @@ let httpRequestsTotal: Counter<string>
 // SSR 页面渲染指标
 let ssrPageRenderDuration: Histogram<string>
 let ssrPageRenderTotal: Counter<string>
+
+// 客户端路由指标
+let clientRouterDuration: Histogram<string>
+let clientRouterTotal: Counter<string>
 
 function createHttpMetrics() {
   // HTTP 请求耗时直方图
@@ -67,11 +74,32 @@ function createSsrMetrics() {
   })
 }
 
+function createClientRouterMetrics() {
+  // 客户端路由切换耗时直方图
+  clientRouterDuration = new Histogram({
+    name: 'client_router_duration_milliseconds',
+    help: 'Duration of client-side route navigation in milliseconds',
+    labelNames: ['route', 'status', 'from_route'],
+    buckets: [10, 25, 50, 100, 250, 500, 1000, 2000], // 客户端路由切换通常较快
+    registers: [register]
+  })
+  
+  // 客户端路由切换计数器
+  clientRouterTotal = new Counter({
+    name: 'client_router_total',
+    help: 'Total number of client-side route navigations',
+    labelNames: ['route', 'status', 'from_route'],
+    registers: [register]
+  })
+}
+
 // 导出指标和注册器
 export { 
   register, 
   httpRequestDuration, 
   httpRequestsTotal,
   ssrPageRenderDuration,
-  ssrPageRenderTotal 
+  ssrPageRenderTotal,
+  clientRouterDuration,
+  clientRouterTotal
 }

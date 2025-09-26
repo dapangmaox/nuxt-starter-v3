@@ -28,8 +28,10 @@ export default defineEventHandler(async (event) => {
       // 清理路径：移除查询参数，参数化动态路径
       let cleanPath = originalUrl.split('?')[0]
       
-      // 调试日志
-      console.log(`[Metrics Debug] ${method} ${originalUrl} → CleanPath: ${cleanPath}, Duration: ${duration}ms, Status: ${statusCode}`)
+      // 调试日志（仅在开发模式显示）
+      if (process.env.NODE_ENV === 'development') {
+        console.log(`[Metrics Debug] ${method} ${originalUrl} → CleanPath: ${cleanPath}, Duration: ${duration}ms, Status: ${statusCode}`)
+      }
       
       // 参数化常见的动态路径模式
       cleanPath = cleanPath
@@ -65,7 +67,9 @@ export default defineEventHandler(async (event) => {
           pageRoute = '/index'
         }
         
-        console.log(`[SSR Debug] PageRoute: ${pageRoute}, SSR Enabled: ${ssrMetricsEnabled}`)
+        if (process.env.NODE_ENV === 'development') {
+          console.log(`[SSR Debug] PageRoute: ${pageRoute}, SSR Enabled: ${ssrMetricsEnabled}`)
+        }
         
         if (ssrMetricsEnabled) {
           // 记录 SSR 页面渲染指标
@@ -77,7 +81,9 @@ export default defineEventHandler(async (event) => {
             .labels(pageRoute, statusCode.toString())
             .inc()
             
-          console.log(`[SSR Debug] Recorded SSR metrics for ${pageRoute}`)
+          if (process.env.NODE_ENV === 'development') {
+            console.log(`[SSR Debug] Recorded SSR metrics for ${pageRoute}`)
+          }
         }
         
         if (httpMetricsEnabled) {

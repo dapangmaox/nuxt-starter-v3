@@ -25,6 +25,12 @@ export interface PrometheusOptions {
    * @default true
    */
   ssrMetrics?: boolean
+  
+  /**
+   * 是否监控客户端路由切换
+   * @default true
+   */
+  clientRouterMetrics?: boolean
 }
 
 export default defineNuxtModule<PrometheusOptions>({
@@ -40,7 +46,8 @@ export default defineNuxtModule<PrometheusOptions>({
     prometheusPath: '/metrics',
     verbose: false,
     httpMetrics: true,
-    ssrMetrics: true
+    ssrMetrics: true,
+    clientRouterMetrics: true
   },
   async setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)
@@ -48,7 +55,8 @@ export default defineNuxtModule<PrometheusOptions>({
     // 将选项添加到运行时配置
     nuxt.options.runtimeConfig.prometheus = {
       httpMetrics: options.httpMetrics ?? true,
-      ssrMetrics: options.ssrMetrics ?? true
+      ssrMetrics: options.ssrMetrics ?? true,
+      clientRouterMetrics: options.clientRouterMetrics ?? true
     } as any
     
     // 注册服务端插件 (初始化 Prometheus)
@@ -68,6 +76,7 @@ export default defineNuxtModule<PrometheusOptions>({
       console.log(`📊 Metrics endpoint: ${options.prometheusPath}`)
       console.log(`🔍 HTTP metrics: ${options.httpMetrics ? 'enabled' : 'disabled'}`)
       console.log(`📄 SSR metrics: ${options.ssrMetrics ? 'enabled' : 'disabled'}`)
+      console.log(`🧭 Client router metrics: ${options.clientRouterMetrics ? 'enabled' : 'disabled'}`)
     }
   }
 })
