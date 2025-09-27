@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@mswjs/interceptors": "^0.39.7",
     "h3": "^1.15.4",
     "nuxt": "^3.19.2",
     "prom-client": "^15.1.3",

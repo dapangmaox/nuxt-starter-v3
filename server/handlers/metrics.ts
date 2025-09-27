@@ -4,11 +4,11 @@ import { register } from '~/utils/metrics'
 export default defineEventHandler(async (event) => {
   try {
     const data = await register.metrics()
-    event.res.setHeader('Content-Type', register.contentType)
-    event.res.end(data)
+    event.node.res.setHeader('Content-Type', register.contentType)
+    event.node.res.end(data)
   }
   catch (e) {
-    event.res.statusCode = 500
-    event.res.end(e)
+    event.node.res.statusCode = 500
+    event.node.res.end(e)
   }
 })
